@@ -1824,6 +1824,46 @@ button {
   box-shadow: 0 4px 14px -4px rgba(var(--accent-rgb), 0.65);
 }
 
+.winter-toggle-btn.active {
+  background: linear-gradient(135deg, #0284c7 0%, #7dd3fc 100%);
+  color: #082f49;
+  box-shadow: 0 4px 14px -4px rgba(125, 211, 252, 0.65);
+}
+
+/* Winter Snowfall & Frost Overlay */
+#winter-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 84;
+}
+
+body.winter-frost::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 83;
+  background:
+    radial-gradient(ellipse 85% 28% at 50% 0%, rgba(186, 230, 253, 0.11), transparent 72%),
+    radial-gradient(ellipse 90% 24% at 50% 100%, rgba(125, 211, 252, 0.08), transparent 72%);
+}
+
+[data-theme="light"] body.winter-frost::after {
+  background:
+    radial-gradient(ellipse 85% 28% at 50% 0%, rgba(255, 255, 255, 0.28), transparent 72%),
+    radial-gradient(ellipse 90% 24% at 50% 100%, rgba(224, 242, 254, 0.22), transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #winter-canvas,
+  body.winter-frost::after {
+    display: none;
+  }
+}
+
 /* Sublevel ParticleScroll WebGL2 Overlay */
 #ps-output {
   position: fixed;
@@ -2074,6 +2114,10 @@ body.ps-active .reveal {
   .accent-switcher {
     bottom: 14px;
     left: 14px;
+    max-width: calc(100vw - 84px);
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 10px;
   }
 
   .scroll-top-btn {

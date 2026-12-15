@@ -32,6 +32,13 @@ window.PORTFOLIO_CONFIG = {
     enabled: true, // Interactive fogged-glass condensation overlay (wipe with mouse/scroll)
   },
 
+  winter: {
+    enabled: true, // Ambient layered winter snowfall & frost shimmer
+    density: 95, // Base snowflake count (scales gently with viewport area)
+    wind: 0.35, // Gentle horizontal breeze & mouse-responsive drift
+    frostGlow: true, // Subtle icy frost vignette when snow is active
+  },
+
   // --------------------------------------------------------------------------
   // 2. HERO SECTION
   // --------------------------------------------------------------------------
